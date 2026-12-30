@@ -1,7 +1,18 @@
 'use client'
 import {useState,useEffect} from 'react'
 export type Service={id:string,name:string,category:string,mobile:boolean,studio:boolean,regulated:boolean}
-export default function Concierge({rows}:{rows:Service[]}){
+export default function Concierge({rows:preview}:{rows:Service[]}){
+ const [rows,setRows]=useState(preview)
+ const [source,setSource]=useState('Saved catalog')
+ useEffect(()=>{
+  const ctrl=new AbortController()
+  fetch('/api/prive-catalog',{signal:ctrl.signal}).then(r=>r.ok?r.json():null).then(data=>{
+   if(!ctrl.signal.aborted&&Array.isArray(data)){
+    setRows(data);setSource('Live catalog')
+   }
+  }).catch(()=>{})
+  return ()=>ctrl.abort()
+ },[])
  const [query,search]=useState(''),[group,filter]=useState('All'),[id,choose]=useState('')
  const [mode,location]=useState(''),[when,time]=useState(''),[later,schedule]=useState(false)
  const [review,show]=useState(false),[saved,save]=useState<string[]>([])
@@ -36,7 +47,7 @@ export default function Concierge({rows}:{rows:Service[]}){
  <>
  <div className="grid"><input type="search" aria-label="Search services" placeholder="Search services" value={query} onChange={e=>search(e.target.value)}/>
  <select aria-label="Category" value={group} onChange={e=>filter(e.target.value)}>{groups.map(g=><option key={g}>{g}</option>)}</select></div>
- <p aria-live="polite">{matches.length} results · Preview only</p>
+ <p aria-live="polite">{matches.length} results · {source} · Preview only</p>
  {!matches.length&&<p>No services here yet. Try another category.</p>}
  <div className="grid">{matches.map(r=><button key={r.id} data-service={r.id} onClick={()=>{choose(r.id);location(r.mobile?'mobile':r.studio?'studio':'');schedule(false);time('');show(false);window.scrollTo(0,0)}}>
  <small>{r.category}</small>{r.name}<br/>{[r.mobile?'Mobile':'',r.studio?'Studio':''].filter(Boolean).join(' · ')}</button>)}</div>
