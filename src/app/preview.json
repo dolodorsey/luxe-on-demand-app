@@ -1,0 +1,2338 @@
+[
+ {
+  "id": "ac_body_sculpt",
+  "name": "Body Sculpting Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_botox",
+  "name": "Botox Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_facial_balance",
+  "name": "Facial Balancing Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_filler",
+  "name": "Filler Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_laser",
+  "name": "Laser Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_lip_filler",
+  "name": "Lip Filler Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_prp",
+  "name": "PRP Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_skin_tight",
+  "name": "Skin Tightening Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "ac_weight_loss",
+  "name": "Weight Loss Aesthetic Consult",
+  "category": "Aesthetics Consults",
+  "mobile": true,
+  "studio": true,
+  "regulated": true
+ },
+ {
+  "id": "bc_bridal_calendar",
+  "name": "Bridal Beauty Calendar",
+  "category": "Beauty Concierge",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bc_event_schedule",
+  "name": "Event Glam Schedule",
+  "category": "Beauty Concierge",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bc_full_planning",
+  "name": "Full Beauty Planning",
+  "category": "Beauty Concierge",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bc_monthly_maint",
+  "name": "Monthly Maintenance Plan",
+  "category": "Beauty Concierge",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bc_vacation_prep",
+  "name": "Vacation Prep Package",
+  "category": "Beauty Concierge",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_bday_group",
+  "name": "Birthday Group Glam",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_bridal_pkg",
+  "name": "Bridal Glam Package",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_bride_party",
+  "name": "Bride + Bridal Party",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_conference",
+  "name": "Conference-Ready Grooming",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_exec_groom_pkg",
+  "name": "Executive Grooming Pkg",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_girls_trip",
+  "name": "Girls Trip Glam",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_hotel_beauty",
+  "name": "Hotel Guest Beauty",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_multi_day",
+  "name": "Multi-Day Bridal Prep",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_prom_squad",
+  "name": "Prom Squad Package",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_sorority",
+  "name": "Sorority/Formal Prep",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_vip_concierge",
+  "name": "VIP Concierge Glam",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_wedding_hair",
+  "name": "Wedding Hair Package",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "be_wedding_makeup",
+  "name": "Wedding Makeup Package",
+  "category": "Bridal & Events",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_cleanup",
+  "name": "Brow Cleanup",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_correction_consult",
+  "name": "Brow Correction Consult",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_fill_lesson",
+  "name": "Brow Fill Lesson",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_lamination",
+  "name": "Brow Lamination",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_stain",
+  "name": "Brow Stain",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_thread",
+  "name": "Brow Threading",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_tint",
+  "name": "Brow Tint",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_trim",
+  "name": "Brow Trim",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_tweeze",
+  "name": "Brow Tweeze Shaping",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_wax",
+  "name": "Brow Wax",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_henna",
+  "name": "Henna Brows",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_lam_tint",
+  "name": "Lamination + Tint",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_microblade_consult",
+  "name": "Microblading Consult",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_ombre_consult",
+  "name": "Ombré Brow Consult",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_powder_consult",
+  "name": "Powder Brow Consult",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "bw_touchup_consult",
+  "name": "Touch-Up Consult",
+  "category": "Brows",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_balayage_consult",
+  "name": "Balayage Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_bantu_knots",
+  "name": "Bantu Knots",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_barrel_style",
+  "name": "Barrel Style",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_beard_sculpt",
+  "name": "Beard Sculpt",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_bleach_consult",
+  "name": "Bleach Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_boho_braids",
+  "name": "Boho Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_boho_twists",
+  "name": "Boho Twists",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_bond_repair",
+  "name": "Bond Repair",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_bounce_curl",
+  "name": "Bounce Curl Finish",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_box_braids",
+  "name": "Box Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_braid_out",
+  "name": "Braid Out",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_bundle_color_consult",
+  "name": "Bundle Coloring Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_butterfly_locs",
+  "name": "Butterfly Locs",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_clip_in",
+  "name": "Clip-In Install",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_closure_sewin",
+  "name": "Closure Sew-In",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_cornrows",
+  "name": "Cornrows",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_curl_def",
+  "name": "Curl Definition",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_custom_color_consult",
+  "name": "Custom Color Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_damage_recovery",
+  "name": "Damage Recovery",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_dandruff",
+  "name": "Dandruff Treatment",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_deep_cond",
+  "name": "Deep Conditioning",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_fade",
+  "name": "Fade",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_faux_locs",
+  "name": "Faux Locs",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_feed_in",
+  "name": "Feed-In Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_finger_coils",
+  "name": "Finger Coils",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_flat_iron",
+  "name": "Flat Iron Style",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_frontal_sewin",
+  "name": "Frontal Sew-In",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_fulani",
+  "name": "Fulani Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_gloss",
+  "name": "Gloss Treatment",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_goddess",
+  "name": "Goddess Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_gray_coverage",
+  "name": "Gray Coverage",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_loss_consult",
+  "name": "Hair Loss Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_barber_cut",
+  "name": "Haircut",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_havana",
+  "name": "Havana Twists",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_highlights",
+  "name": "Highlights",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_hot_oil",
+  "name": "Hot Oil Treatment",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_hot_towel_groom",
+  "name": "Hot Towel Grooming",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_housecall_groom",
+  "name": "House-Call Grooming",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_hydration",
+  "name": "Hydration Treatment",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_instant_locs",
+  "name": "Instant Locs",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_interlock",
+  "name": "Interlock Maintenance",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_invisible_locs",
+  "name": "Invisible Locs",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_jumbo",
+  "name": "Jumbo Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_kids_cut",
+  "name": "Kid's Cut",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_kids_braids",
+  "name": "Kids Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_knotless",
+  "name": "Knotless Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_leave_out",
+  "name": "Leave-Out Install",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_lemonade",
+  "name": "Lemonade Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_loc_detox",
+  "name": "Loc Detox",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_loc_ext_consult",
+  "name": "Loc Extensions Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_loc_petal",
+  "name": "Loc Petal Styling",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_loc_repair",
+  "name": "Loc Repair",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_loc_retwist",
+  "name": "Loc Retwist",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_loc_style",
+  "name": "Loc Style",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_marley",
+  "name": "Marley Twists",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_micro",
+  "name": "Micro Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_microlink_consult",
+  "name": "Microlink Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_natural_trim",
+  "name": "Natural Trim + Style",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_natural_updo",
+  "name": "Natural Updo",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_passion_twists",
+  "name": "Passion Twists",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_press_curl",
+  "name": "Press and Curl",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_protein",
+  "name": "Protein Treatment",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_quick_weave",
+  "name": "Quick Weave",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_razor_lineup",
+  "name": "Razor Lineup",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_rod_set",
+  "name": "Rod Set",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_roller_set",
+  "name": "Roller Set",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_root_touchup",
+  "name": "Root Touch-Up",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_scalp",
+  "name": "Scalp Treatment",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_senegalese",
+  "name": "Senegalese Twists",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_blowout",
+  "name": "Shampoo + Blowout",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_shampoo_cut",
+  "name": "Shampoo + Cut",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_shape_up",
+  "name": "Shape-Up",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_silk_press",
+  "name": "Silk Press",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_single_color",
+  "name": "Single Process Color",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_soft_locs",
+  "name": "Soft Locs",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_starter_locs",
+  "name": "Starter Locs",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_starter_twists",
+  "name": "Starter Twists",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_steam",
+  "name": "Steam Treatment",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_stitch",
+  "name": "Stitch Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_straight_backs",
+  "name": "Straight Backs",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_tape_in",
+  "name": "Tape-In Install",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_taper",
+  "name": "Taper",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_thermal",
+  "name": "Thermal Style",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_toner",
+  "name": "Toner",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_traditional_sewin",
+  "name": "Traditional Sew-In",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_tribal",
+  "name": "Tribal Braids",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_twist_out",
+  "name": "Twist Out",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_two_strand_loc",
+  "name": "Two-Strand Loc Style",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_two_strand",
+  "name": "Two-Strand Twists",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_vivid_consult",
+  "name": "Vivid Color Consult",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_wash_go",
+  "name": "Wash and Go",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_wig_custom",
+  "name": "Wig Customization",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_wig_install",
+  "name": "Wig Install",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_wig_maintenance",
+  "name": "Wig Maintenance",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_wig_revamp",
+  "name": "Wig Revamp",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "hair_wrap",
+  "name": "Wrap Style",
+  "category": "Hair",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_kids_braids",
+  "name": "Children's Braids",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_grad_hair",
+  "name": "Graduation Hair",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_natural_kids",
+  "name": "Natural Kids Styling",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_prom_glam",
+  "name": "Prom Glam",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_recital",
+  "name": "Recital Glam",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_teen_glam",
+  "name": "Teen Glam",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_teen_silk",
+  "name": "Teen Silk Press",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "kt_wash_style",
+  "name": "Wash + Style",
+  "category": "Kids & Teens",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_fill_2wk",
+  "name": "2-Week Fill",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_fill_3wk",
+  "name": "3-Week Fill",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_anime",
+  "name": "Anime Lashes",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_bottom_tint",
+  "name": "Bottom Lash Tint",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_classic",
+  "name": "Classic Lashes",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_conditioning",
+  "name": "Conditioning Treatment",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_correction",
+  "name": "Correction Set",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_hybrid",
+  "name": "Hybrid Lashes",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_lift",
+  "name": "Lash Lift",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_lift_tint",
+  "name": "Lash Lift + Tint",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_removal",
+  "name": "Lash Removal",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_tint",
+  "name": "Lash Tint",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_mega_fill",
+  "name": "Mega Fill",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_mega_volume",
+  "name": "Mega Volume",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_volume",
+  "name": "Volume Lashes",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_wet_set",
+  "name": "Wet Set Lashes",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "ls_wispy",
+  "name": "Wispy Lashes",
+  "category": "Lashes",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_airbrush",
+  "name": "Airbrush Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_birthday",
+  "name": "Birthday Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_bridal_trial",
+  "name": "Bridal Trial",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_bridesmaid",
+  "name": "Bridesmaid Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_brunch_glam",
+  "name": "Brunch Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_date_night",
+  "name": "Date Night Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_daytime",
+  "name": "Daytime Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_drag",
+  "name": "Drag Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_dramatic",
+  "name": "Dramatic Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_festival",
+  "name": "Festival Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_full_coverage",
+  "name": "Full Coverage Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_full_glam",
+  "name": "Full Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_gala",
+  "name": "Gala Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_girls_night",
+  "name": "Girls Night Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_shimmer",
+  "name": "Glam with Shimmer",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_graduation",
+  "name": "Graduation Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_hd_camera",
+  "name": "HD Camera-Ready",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_holiday",
+  "name": "Holiday Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_luxury_glam",
+  "name": "Luxury Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_mother_bride",
+  "name": "Mother of Bride/Groom",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_natural_beat",
+  "name": "Natural Beat",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_no_makeup",
+  "name": "No-Makeup Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_photoshoot",
+  "name": "Photoshoot Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_prom",
+  "name": "Prom Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_sculpted",
+  "name": "Sculpted Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_soft_glam",
+  "name": "Soft Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_stage",
+  "name": "Stage Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_bridal_day",
+  "name": "Wedding Day Bridal Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_wedding_guest",
+  "name": "Wedding Guest Glam",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mk_work_ready",
+  "name": "Work-Ready Makeup",
+  "category": "Makeup",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_beard_lineup",
+  "name": "Beard Lineup",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_beard_treatment",
+  "name": "Beard Treatment",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_brow_cleanup",
+  "name": "Brow Cleanup",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_camera_ready",
+  "name": "Camera-Ready Grooming",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_ear_wax",
+  "name": "Ear Waxing",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_exec_prep",
+  "name": "Executive Prep",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_haircut",
+  "name": "Haircut",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_head_shave",
+  "name": "Head Shave",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_luxury_groom",
+  "name": "Luxury Grooming",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_mens_facial",
+  "name": "Men's Facial",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_nose_wax",
+  "name": "Nose Waxing",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_razor_shave",
+  "name": "Razor Shave",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_red_carpet",
+  "name": "Red Carpet Grooming",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_undereye",
+  "name": "Under-Eye Refresh",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "mg_wedding",
+  "name": "Wedding Grooming",
+  "category": "Men's Grooming",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_3d_art",
+  "name": "3D Art Add-On",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_acrylic_fill",
+  "name": "Acrylic Fill",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_acrylic_full",
+  "name": "Acrylic Full Set",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_callus",
+  "name": "Callus Treatment",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_cat_eye",
+  "name": "Cat Eye Effect",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_chrome",
+  "name": "Chrome Add-On",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_classic_mani",
+  "name": "Classic Manicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_classic_pedi",
+  "name": "Classic Pedicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_detox_pedi",
+  "name": "Detox Pedicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_dip_mani",
+  "name": "Dip Powder Manicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_freestyle_art",
+  "name": "Freestyle Nail Art",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_french",
+  "name": "French Add-On",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_gel_mani",
+  "name": "Gel Manicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_gel_pedi",
+  "name": "Gel Pedicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_gelx_fill",
+  "name": "Gel-X Fill",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_gelx_full",
+  "name": "Gel-X Full Set",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_gems",
+  "name": "Gems Add-On",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_hard_gel",
+  "name": "Hard Gel Full Set",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_hard_overlay",
+  "name": "Hard Gel Overlay",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_luxury_pedi",
+  "name": "Luxury Pedicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_mens_mani",
+  "name": "Men's Manicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_mens_pedi",
+  "name": "Men's Pedicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_natural_mani",
+  "name": "Natural Nail Manicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_pink_white",
+  "name": "Pink and White Set",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_russian_mani",
+  "name": "Russian Manicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_sculpted",
+  "name": "Sculpted Nails",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_spa_pedi",
+  "name": "Spa Pedicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "nl_structured_gel",
+  "name": "Structured Gel Manicure",
+  "category": "Nails",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_acne",
+  "name": "Acne Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_acne_routine",
+  "name": "Acne Routine Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_anti_aging",
+  "name": "Anti-Aging Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_back",
+  "name": "Back Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_beard",
+  "name": "Beard Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_bridal_prep",
+  "name": "Bridal Skin Prep Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_brightening",
+  "name": "Brightening Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_peel_consult",
+  "name": "Chemical Peel Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_deep_cleanse",
+  "name": "Deep Cleanse Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_dermaplane_consult",
+  "name": "Dermaplane Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_express",
+  "name": "Express Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_extraction_consult",
+  "name": "Extraction Facial Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_glow",
+  "name": "Glow Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_hydrafacial_consult",
+  "name": "HydraFacial Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_hydration",
+  "name": "Hydration Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_hyperpig",
+  "name": "Hyperpigmentation Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_led_consult",
+  "name": "LED Treatment Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_mature",
+  "name": "Mature Skin Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_mens",
+  "name": "Men's Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_microneedle_consult",
+  "name": "Microneedling Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_mini",
+  "name": "Mini Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_product_audit",
+  "name": "Product Audit Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_sensitive",
+  "name": "Sensitive Skin Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_routine_consult",
+  "name": "Skincare Routine Consult",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "sk_teen",
+  "name": "Teen Facial",
+  "category": "Skincare",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_bronzing",
+  "name": "Body Bronzing",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_highlight",
+  "name": "Body Highlight",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_bridal",
+  "name": "Bridal Spray Tan",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_comp_consult",
+  "name": "Competition Tan Consult",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_contour",
+  "name": "Contour Spray Tan",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_decollete",
+  "name": "Décolleté Glow",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_full_body",
+  "name": "Full Body Spray Tan",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_leg_makeup",
+  "name": "Leg Makeup",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_rapid",
+  "name": "Rapid Spray Tan",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "st_shimmer",
+  "name": "Shimmer Body Glow",
+  "category": "Spray Tan & Body",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_back",
+  "name": "Back Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_bikini_full",
+  "name": "Bikini Full",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_bikini_line",
+  "name": "Bikini Line",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_brazilian",
+  "name": "Brazilian",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_brows",
+  "name": "Brow Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_cheeks",
+  "name": "Cheek Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_chest",
+  "name": "Chest Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_chin",
+  "name": "Chin Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_full_arm",
+  "name": "Full Arm Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_full_face",
+  "name": "Full Face Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_full_leg",
+  "name": "Full Leg Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_half_arm",
+  "name": "Half Arm Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_half_leg",
+  "name": "Half Leg Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_lip",
+  "name": "Lip Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_maint_brazilian",
+  "name": "Maintenance Brazilian",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_sideburns",
+  "name": "Sideburn Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_stomach",
+  "name": "Stomach Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_sugar_brazilian",
+  "name": "Sugaring Brazilian",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_sugar_brows",
+  "name": "Sugaring Brows",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ },
+ {
+  "id": "wx_underarms",
+  "name": "Underarm Wax",
+  "category": "Waxing",
+  "mobile": true,
+  "studio": true,
+  "regulated": false
+ }
+]
