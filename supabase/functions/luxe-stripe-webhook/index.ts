@@ -42,8 +42,9 @@ Deno.serve(async (req) => {
     payment_intent_id: paymentIntentId || null,
     payload: event,
   }).select("id").maybeSingle();
-  if (inserted.error?.code === "23505") return new Response("ok");
-  if (inserted.error) return new Response("Database error", { status: 500 });
+  const duplicate = inserted.error?.code === "23505";
+  if (inserted.error && !duplicate) return new Response("Database error", { status: 500 });
+  if (duplicate && event.type !== "payment_intent.succeeded") return new Response("ok");
 
   const statusMap: Record<string,string> = {
     "payment_intent.amount_capturable_updated": "authorized",
@@ -54,7 +55,7 @@ Deno.serve(async (req) => {
     "charge.refunded": "refunded",
   };
   const next = statusMap[event.type];
-  if (next && paymentIntentId) {
+  if (next && paymentIntentId && event.type !== "payment_intent.succeeded") {
     const updates: Record<string,unknown> = { status: next, updated_at: new Date().toISOString() };
     if (next === "authorized") updates.authorized_at = new Date().toISOString();
     if (next === "captured") { updates.captured_at = new Date().toISOString(); updates.stripe_charge_id = object.latest_charge || null; }
@@ -65,10 +66,20 @@ Deno.serve(async (req) => {
   }
 
   if (event.type === "payment_intent.succeeded" && paymentIntentId) {
-    const { data: payment } = await admin.from("cs_booking_payments").select("id,booking_id,stylist_id,stylist_payout_cents,stripe_transfer_id").eq("stripe_payment_intent_id", paymentIntentId).single();
+    const { data: payment, error: paymentError } = await admin.from("cs_booking_payments").select("id,booking_id,stylist_id,stylist_payout_cents,stripe_transfer_id,status").eq("stripe_payment_intent_id", paymentIntentId).maybeSingle();
+    if (paymentError) return new Response("Payment lookup failed; retry", { status: 503 });
+    if (!payment) return new Response("ok");
+    if (payment.stripe_transfer_id || ["released","refunded","disputed","canceled"].includes(payment.status)) return new Response("ok");
+    if (payment.status !== "captured") {
+      const { error: captureError } = await admin.from("cs_booking_payments").update({ status: "captured", captured_at: new Date().toISOString(), stripe_charge_id: object.latest_charge || null, updated_at: new Date().toISOString() }).eq("id", payment.id);
+      if (captureError) return new Response("Capture record failed; retry", { status: 503 });
+    }
     const { data: booking } = payment ? await admin.from("cs_bookings").select("status").eq("id", payment.booking_id).single() : { data: null };
     const { data: stylist } = payment ? await admin.from("cs_stylists").select("stripe_account_id,stripe_payouts_enabled").eq("id", payment.stylist_id).single() : { data: null };
-    if (payment && !payment.stripe_transfer_id && booking?.status === "completed" && stylist?.stripe_account_id && stylist.stripe_payouts_enabled) {
+    if (booking?.status !== "completed" || !stylist?.stripe_account_id || stylist.stripe_payouts_enabled !== true) {
+      return new Response("Provider release not ready; retry", { status: 503 });
+    }
+    if (payment && !payment.stripe_transfer_id) {
       const transferBody = new URLSearchParams({
         amount: String(payment.stylist_payout_cents),
         currency: "usd",
@@ -83,9 +94,9 @@ Deno.serve(async (req) => {
         body: transferBody,
       });
       const transfer = await transferResponse.json();
-      if (transferResponse.ok) {
-        await admin.from("cs_booking_payments").update({ status: "released", stripe_transfer_id: transfer.id, released_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", payment.id);
-      }
+      if (!transferResponse.ok || !transfer.id) return new Response("Provider transfer pending; retry", { status: 503 });
+      const { error: releaseError } = await admin.from("cs_booking_payments").update({ status: "released", stripe_transfer_id: transfer.id, released_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", payment.id);
+      if (releaseError) return new Response("Transfer record pending; retry", { status: 503 });
     }
   }
 
