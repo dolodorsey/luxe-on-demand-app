@@ -8,7 +8,7 @@ drop trigger if exists cs_payment_to_earnings on public.cs_booking_payments;
 drop trigger if exists cs_rating_rollup on public.cs_ratings;
 drop trigger if exists cs_on_duty_guard on public.cs_stylists;
 do $$ declare f regprocedure; begin
-  for f in select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid=p.pronamespace where (n.nspname='private' and p.proname in('cs_me','cs_my_stylist','cs_is_operator','cs_miles','cs_eta_minutes','cs_stylist_ready','cs_visit_distance','cs_service_launch_guard','cs_dispatch_one','cs_dispatch_tick','cs_on_duty_guard','cs_visit_status_changed','cs_payment_to_earnings','cs_rating_rollup','cs_visit_role')) or (n.nspname='public' and p.proname in('cs_request_visit','cs_my_offers','cs_accept_offer','cs_decline_offer','cs_release_visit','cs_send_quote','cs_accept_quote','cs_submit_proof','cs_advance_visit','cs_visit_live','cs_send_message','cs_read_messages','cs_ask_concierge','cs_apply_professional','cs_my_professional','cs_set_hours','cs_ops_review_professional','cs_ops_live_board','cs_open_services','cs_open_territories','cs_join','cs_ops_launch_list','cs_ops_set_service_open','cs_ops_set_city','cs_ops_toggle_city'))
+  for f in select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid=p.pronamespace where (n.nspname='private' and p.proname in('cs_me','cs_my_stylist','cs_is_operator','cs_miles','cs_eta_minutes','cs_stylist_ready','cs_visit_distance','cs_service_launch_guard','cs_dispatch_one','cs_dispatch_tick','cs_on_duty_guard','cs_visit_status_changed','cs_payment_to_earnings','cs_rating_rollup','cs_visit_role')) or (n.nspname='public' and p.proname in('cs_request_visit','cs_my_offers','cs_accept_offer','cs_decline_offer','cs_release_visit','cs_send_quote','cs_accept_quote','cs_submit_proof','cs_advance_visit','cs_visit_live','cs_send_message','cs_read_messages','cs_ask_concierge','cs_apply_professional','cs_my_professional','cs_set_hours','cs_ops_review_professional','cs_ops_live_board','cs_open_services','cs_open_territories','cs_join','cs_ops_launch_list','cs_ops_set_service_open','cs_ops_set_type_open','cs_ops_set_service_price','cs_ops_set_city','cs_ops_toggle_city'))
   loop execute format('drop function %s',f); end loop;
 end $$;
 CREATE OR REPLACE FUNCTION public.cs_handle_new_user()
@@ -35,6 +35,12 @@ alter table if exists public.cs_launch_territories rename to cs_launch_territori
 alter table if exists public.cs_launch_log rename to cs_launch_log_retired;
 alter table if exists private.cs_admin_emails rename to cs_admin_emails_retired;
 alter table if exists public.cs_visit_messages rename to cs_visit_messages_retired;
+-- The starting list. New services nobody has used are removed; any that were used are switched off and kept.
+drop table if exists public.cs_provider_type_services cascade; drop table if exists public.cs_provider_types;
+delete from public.cs_subcategories c where c.id=any(array['sk_exfoliation','ms_relaxation','ms_sports','ms_deep_tissue','ft_private_training','ft_conditioning']) and not exists(select 1 from public.cs_bookings where subcategory_id=c.id) and not exists(select 1 from public.cs_provider_service_map where subcategory_id=c.id) and not exists(select 1 from public.cs_service_addons where subcategory_id=c.id) and not exists(select 1 from public.cs_pricing_rules where subcategory_id=c.id);
+update public.cs_subcategories set is_active=false where id=any(array['sk_exfoliation','ms_relaxation','ms_sports','ms_deep_tissue','ft_private_training','ft_conditioning']);
+delete from public.cs_categories c where c.id in('massage','fitness') and not exists(select 1 from public.cs_subcategories where category_id=c.id) and not exists(select 1 from public.cs_bookings where category_id=c.id) and not exists(select 1 from public.cs_portfolio where category_id=c.id);
+update public.cs_categories set is_active=false where id in('massage','fitness');
 -- Browser access exactly as it was.
 do $$ declare t text; begin for t in select tablename from pg_tables where schemaname='public' and tablename like 'cs\_%' and tablename not like '%\_retired' loop execute format('revoke all on public.%I from anon,authenticated,service_role',t); end loop; end $$;
 grant DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE on public.cs_booking_addons to anon;

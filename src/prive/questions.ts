@@ -16,6 +16,8 @@ const BY_CATEGORY:Record<string,Question[]>={
  mens_grooming:[write('style','The cut or service you want','Low fade, beard line-up'),pick('beard','Beard',['None','Trim','Keep length'])],
  bridal_events:[write('event','Event and date','Wedding, June 12'),LOOK],
  kids_teens:[write('age','Age of the child','9'),LOOK],
+ massage:[pick('pressure','Pressure',['Light','Medium','Firm']),write('focus','Where should we focus?','Neck, lower back, legs'),write('health','Injuries or health conditions to know about','None, or tell us')],
+ fitness:[write('goal','Your goal','Strength, weight, recovery'),pick('level','Experience',['New to it','Some','Advanced']),write('health','Injuries or health conditions to know about','None, or tell us')],
  beauty_concierge:[write('plan','What are we planning?','Trip, event, monthly care'),write('dates','Dates','June 4 to 8')],
  aesthetics_consult:[write('goal','What do you want to discuss?','Areas and goals'),pick('before','Had this before?',['No','Yes'])],
 }

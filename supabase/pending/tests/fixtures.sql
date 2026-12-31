@@ -1,3 +1,5 @@
+-- lets the rules for consultations, minors and groups stay tested; these are not on the real list
+insert into cs_provider_types values('qa_only','QA only','test',999); insert into cs_provider_type_services values('qa_only','ac_botox',1),('qa_only','kt_teen_glam',2),('qa_only','be_bride_party',3);
 insert into auth.users(email,encrypted_password,raw_user_meta_data) select e,'pass1234',jsonb_build_object('full_name',n,'app','prive') from (values('client@qa.test','Cora Client'),('client2@qa.test','Rae Second'),('near@qa.test','Nia Near'),('far@qa.test','Fay Far'),('ops@qa.test','Ops Lead'),('newpro@qa.test','Nora New')) x(e,n);
 insert into auth.users(email,encrypted_password,raw_user_meta_data) values('other@qa.test','pass1234','{"full_name":"Other App"}');
 update cs_users set role='admin' where email='ops@qa.test';

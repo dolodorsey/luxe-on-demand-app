@@ -1,12 +1,12 @@
 'use client'
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
+import {TYPES,offersOf,startingRows} from './starting'
 import {STATUS,connect,findMe,forMinors,openServices,priceText,rpc,say,unitPrice,usd,when,type Connection,type Service,type Territory,type Visit} from './client'
 import {notesFrom,questionsFor} from './questions'
 import {Chat,Err,Lock,Problem,SignIn,Support,Wordmark,useAccount} from './shared'
 import VisitMap from './VisitMap'
 
-const CATEGORY_ORDER=['Hair','Makeup','Nails','Lashes','Brows','Skincare','Men\'s Grooming','Waxing','Spray Tan & Body','Bridal & Events','Kids & Teens','Beauty Concierge','Aesthetics Consults']
-const QUICK=['hair_silk_press','mg_haircut','nl_gel_mani','mk_soft_glam','hair_knotless','ls_classic','bw_cleanup','sk_express']
+const QUICK=['hair_silk_press','mg_haircut','nl_gel_mani','mk_soft_glam','ls_classic','bw_cleanup','sk_express','ms_relaxation']
 const LIVE=['requested','matched','accepted','en_route','arrived','in_progress']
 const STEPS=[['requested','Finding'],['accepted','Confirmed'],['en_route','On the way'],['arrived','Arrived'],['in_progress','Started'],['completed','Complete']]
 const ATLANTA:Territory={city:'Atlanta',state_code:'GA',center_lat:33.749,center_lng:-84.388}
@@ -92,21 +92,21 @@ function VisitView({link,id,onClose,onChange,onAgain}:{link:Connection;id:string
 
 export default function PriveApp({saved}:{saved:Service[]}){
  const account=useAccount(),{link,me,session,ready}=account
- const[rows,setRows]=useState(saved),[source,setSource]=useState<'Saved catalog'|'Live catalog'>('Saved catalog'),[open,setOpen]=useState<Set<string>>(new Set())
+ const[rows,setRows]=useState(()=>startingRows(saved)),[source,setSource]=useState<'Saved catalog'|'Live catalog'>('Saved catalog'),[open,setOpen]=useState<Set<string>>(new Set())
  const[tab,setTab]=useState<'home'|'services'|'visits'|'account'>('home'),[query,setQuery]=useState(''),[category,setCategory]=useState('All'),[sheet,setSheet]=useState<Service|null>(null),[visit,setVisit]=useState(''),[visits,setVisits]=useState<Row[]>([]),[me2,setHere]=useState<{lat:number;lng:number}|null>(null),[likes,setLikes]=useState<string[]>([])
- useEffect(()=>{const c=new AbortController();fetch('/api/prive-catalog',{signal:c.signal}).then(r=>r.ok?r.json():null).then(d=>{if(!c.signal.aborted&&Array.isArray(d)&&d.length){setRows(d);setSource('Live catalog')}}).catch(()=>{});connect().then(x=>x&&openServices(x.db).then(setOpen)).catch(()=>{})
+ useEffect(()=>{const c=new AbortController();fetch('/api/prive-catalog',{signal:c.signal}).then(r=>r.ok?r.json():null).then(d=>{if(!c.signal.aborted&&Array.isArray(d)&&d.length){setRows(startingRows(d));setSource('Live catalog')}}).catch(()=>{});connect().then(x=>x&&openServices(x.db).then(setOpen)).catch(()=>{})
   try{const a=JSON.parse(localStorage.getItem('prive.saved.v1')||'[]');if(Array.isArray(a))setLikes(a.filter(x=>typeof x==='string'))}catch{}
   return()=>c.abort()},[])
  const like=(id:string)=>setLikes(l=>{const n=l.includes(id)?l.filter(x=>x!==id):[...l,id];try{localStorage.setItem('prive.saved.v1',JSON.stringify(n))}catch{}return n})
  const loadVisits=useCallback(async()=>{if(!link||!me||me.role!=='client')return;const{data}=await link.db.from('cs_bookings').select('id,subcategory_id,status,scheduled_at,created_at,estimated_price,service_mode').eq('client_id',me.id).order('created_at',{ascending:false}).limit(100);if(data)setVisits(data as Row[])},[link,me])
  useEffect(()=>{void loadVisits();const t=setInterval(loadVisits,12000);return()=>clearInterval(t)},[loadVisits])
  useEffect(()=>{window.scrollTo({top:0})},[tab,category])
- const categories=useMemo(()=>CATEGORY_ORDER.filter(c=>rows.some(r=>r.category===c)).concat([...new Set(rows.map(r=>r.category))].filter(c=>!CATEGORY_ORDER.includes(c))),[rows])
- const found=useMemo(()=>{const n=query.trim().toLowerCase();return rows.filter(r=>(category==='All'||r.category===category||(category==='Saved'&&likes.includes(r.id)))&&(!n||`${r.name} ${r.category} ${r.group||''}`.toLowerCase().includes(n)))},[rows,query,category,likes])
+ const categories=useMemo(()=>TYPES.map(t=>t.name).filter(c=>rows.some(r=>r.category===c)),[rows])
+ const found=useMemo(()=>{const n=query.trim().toLowerCase();return rows.filter(r=>(category==='All'||r.category===category||(category==='Saved'&&likes.includes(r.id)))&&(!n||`${r.name} ${r.category} ${r.group||''} ${offersOf(r.category)}`.toLowerCase().includes(n)))},[rows,query,category,likes])
  const quick=QUICK.map(id=>rows.find(r=>r.id===id)).filter(Boolean) as Service[]
  const popular=quick.length>=6?quick:categories.slice(0,8).map(c=>rows.find(r=>r.category===c)!).filter(Boolean)
  const live=visits.find(v=>LIVE.includes(v.status)),name=(id:string)=>rows.find(r=>r.id===id)?.name||'Visit'
- const tile=(s:Service)=><div key={s.id} className="pv-tile"><button type="button" data-service={s.id} onClick={()=>setSheet(s)}><small>{s.category}</small><strong>{s.name}</strong><span>{priceText(s)}</span>{!open.has(s.id)&&<em>Not open yet</em>}</button><button type="button" className="pv-like" aria-pressed={likes.includes(s.id)} aria-label={`${likes.includes(s.id)?'Remove':'Save'} ${s.name}`} onClick={()=>like(s.id)}>{likes.includes(s.id)?'♥':'♡'}</button></div>
+ const tile=(s:Service)=><div key={s.id} className="pv-tile"><button type="button" data-service={s.id} onClick={()=>setSheet(s)}><small>{category===s.category?s.group||s.category:s.category}</small><strong>{s.name}</strong><span>{priceText(s)}</span>{!open.has(s.id)&&<em>Not open yet</em>}</button><button type="button" className="pv-like" aria-pressed={likes.includes(s.id)} aria-label={`${likes.includes(s.id)?'Remove':'Save'} ${s.name}`} onClick={()=>like(s.id)}>{likes.includes(s.id)?'♥':'♡'}</button></div>
  if(ready&&link&&me&&me.role!=='client')return <Lock role={me.role} link={link}/>
  if(ready&&link&&session&&!me)return <Problem text={account.error} link={link}/>
  return <div className="pv pv-app">
@@ -115,12 +115,12 @@ export default function PriveApp({saved}:{saved:Service[]}){
    {tab==='home'&&<>
     <section className="pv-hero"><VisitMap center={me2?[me2.lat,me2.lng]:[33.78,-84.386]} zoom={me2?13:11} pins={me2?[{...me2,kind:'you',label:'You'}]:[]} label="Map of Atlanta"/><div><h1>{me?.first_name?`What are we doing today, ${me.first_name}?`:'Your personal beauty concierge.'}</h1><p>At your location or in studio.</p><div className="pv-row"><button type="button" className="pv-primary" onClick={()=>{setCategory('All');setTab('services')}}>Book a visit</button><button type="button" className="pv-secondary" onClick={async()=>{try{setHere(await findMe())}catch{}}}>Use my location</button></div></div></section>
     {live&&<button type="button" className="pv-live" onClick={()=>setVisit(live.id)}><i/><span><b>{STATUS[live.status]}</b><small>{name(live.subcategory_id)}</small></span><strong>Open</strong></button>}
-    {open.size===0&&<p className="pv-note" role="status"><b>Booking is not open yet.</b> Look through every service and price.</p>}
+    {open.size===0&&<p className="pv-note" role="status"><b>Booking is not open yet.</b> Look through every service.</p>}
     <section><h2>Quick book</h2><div className="pv-grid">{popular.map(tile)}</div></section>
-    <section><h2>All categories</h2><div className="pv-cats">{categories.map(c=><button type="button" key={c} data-category={c} onClick={()=>{setCategory(c);setTab('services')}}>{c}<small>{rows.filter(r=>r.category===c).length}</small></button>)}</div></section>
+    <section><h2>Your professionals</h2><div className="pv-cats pv-pros">{categories.map(c=><button type="button" key={c} data-category={c} onClick={()=>{setCategory(c);setTab('services')}}>{c}<small>{offersOf(c)}</small></button>)}</div></section>
     <section className="pv-earn"><div><h2>Beauty professional?</h2><p>Bring your license and portfolio. Choose the visits you want.</p></div><a className="pv-secondary" href="/pro">Apply to PRIVÉ</a></section>
    </>}
-   {tab==='services'&&<section><h1>Services</h1><input type="search" aria-label="Search services" placeholder="Silk press, gel manicure, fade…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="pv-filter" role="group" aria-label="Category">{['All','Saved',...categories].map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div><p className="pv-fine" aria-live="polite">{found.length} services · {source}</p>{found.length?<div className="pv-grid">{found.map(tile)}</div>:<p className="pv-empty">{category==='Saved'?'Tap the heart on a service to save it here.':'Nothing matches that. Try a shorter word.'}</p>}</section>}
+   {tab==='services'&&<section><h1>Services</h1><input type="search" aria-label="Search services" placeholder="Silk press, fade, massage…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="pv-filter" role="group" aria-label="Professional">{['All','Saved',...categories].map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div><p className="pv-fine" aria-live="polite">{found.length} services · {source}</p>{found.length?<div className="pv-grid">{found.map(tile)}</div>:<p className="pv-empty">{category==='Saved'?'Tap the heart on a service to save it here.':'Nothing matches that. Try a shorter word.'}</p>}</section>}
    {tab==='visits'&&<section><h1>Visits</h1>{!me?<div className="pv-empty"><p>Sign in to see your visits.</p><button type="button" className="pv-primary" onClick={()=>setTab('account')}>Sign in</button></div>:visits.length===0?<div className="pv-empty"><p>No visits yet.</p><button type="button" className="pv-primary" onClick={()=>setTab('services')}>See services</button></div>:<div className="pv-list">{visits.map(v=><button type="button" key={v.id} onClick={()=>setVisit(v.id)}><span><b>{name(v.subcategory_id)}</b><small>{STATUS[v.status]} · {when(v.scheduled_at||v.created_at)}</small></span><strong>{v.estimated_price==null?'Quote':usd(v.estimated_price)}</strong></button>)}</div>}</section>}
    {tab==='account'&&(!me||!link?<section className="pv-narrow"><SignIn link={link} title="Enter PRIVÉ" lead="Book, follow your visit live, and keep your favorites."/><p className="pv-fine">Professional? <a href="/pro">Sign in here</a>.</p></section>:<section className="pv-narrow"><h1>{[me.first_name,me.last_name].filter(Boolean).join(' ')||'Account'}</h1><p className="pv-fine">{me.email}</p><div className="pv-list"><button type="button" onClick={()=>{setCategory('Saved');setTab('services')}}><span><b>Saved services</b><small>{likes.length} on this device</small></span><strong>›</strong></button><button type="button" onClick={()=>setTab('visits')}><span><b>Visits</b><small>Past and upcoming</small></span><strong>›</strong></button><a href="/support.html"><span><b>Support</b><small>Get help</small></span><strong>›</strong></a><button type="button" onClick={async()=>{await link.db.auth.signOut();setTab('home')}}><span><b>Sign out</b><small>Professional work needs a professional account</small></span><strong>›</strong></button></div></section>)}
   </main>
