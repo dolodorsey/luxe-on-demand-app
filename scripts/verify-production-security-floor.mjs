@@ -7,16 +7,16 @@ const exact = (actual, expected, label) => {
   if (actual !== expected) throw new Error(`${label} must remain pinned to ${expected}; found ${actual ?? 'missing'}`)
 }
 
-exact(pkg.dependencies?.next, '16.3.4', 'Next.js')
-exact(pkg.devDependencies?.['eslint-config-next'], '16.3.4', 'eslint-config-next')
-exact(pkg.overrides?.sharp, '0.35.4', 'sharp override')
+exact(pkg.dependencies?.next, '16.5.3', 'Next.js')
+exact(pkg.devDependencies?.['eslint-config-next'], '16.5.3', 'eslint-config-next')
+exact(pkg.overrides?.sharp, '0.35.6', 'sharp override')
 exact(pkg.overrides?.nanoid, '3.3.18', 'nanoid override')
 exact(pkg.overrides?.['baseline-browser-mapping'], '2.11.0', 'baseline-browser-mapping override')
 exact(pkg.engines?.node, '24.x', 'Node engine')
 
 const root = lock.packages?.[''] || {}
-exact(root.dependencies?.next, '16.3.4', 'package-lock root Next.js')
-exact(root.devDependencies?.['eslint-config-next'], '16.3.4', 'package-lock root eslint-config-next')
+exact(root.dependencies?.next, '16.5.3', 'package-lock root Next.js')
+exact(root.devDependencies?.['eslint-config-next'], '16.5.3', 'package-lock root eslint-config-next')
 
 const installed = {
   next: lock.packages?.['node_modules/next']?.version,
@@ -24,8 +24,8 @@ const installed = {
   nanoid: lock.packages?.['node_modules/nanoid']?.version,
   baseline: lock.packages?.['node_modules/baseline-browser-mapping']?.version,
 }
-exact(installed.next, '16.3.4', 'installed Next.js')
-exact(installed.sharp, '0.35.4', 'installed sharp')
+exact(installed.next, '16.5.3', 'installed Next.js')
+exact(installed.sharp, '0.35.6', 'installed sharp')
 exact(installed.nanoid, '3.3.18', 'installed nanoid')
 exact(installed.baseline, '2.11.0', 'installed baseline-browser-mapping')
 

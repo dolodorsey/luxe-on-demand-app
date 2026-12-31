@@ -1,30 +1,17 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { supabase, resendConfirmation } from '@/lib/supabase';
-
-export default function LuxeAuthConfirmPage() {
-  const [status, setStatus] = useState('Confirming your email…');
-  const [failed, setFailed] = useState(false);
-  const [email, setEmail] = useState('');
-
-  useEffect(() => {
-    const confirm = async () => {
-      const url = new URL(window.location.href);
-      const hash = new URLSearchParams(url.hash.slice(1));
-      const tokenHash = url.searchParams.get('token_hash');
-      const code = url.searchParams.get('code');
-      let error = null;
-      if (tokenHash) ({ error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'signup' }));
-      else if (code) ({ error } = await supabase.auth.exchangeCodeForSession(code));
-      else if (hash.get('access_token') && hash.get('refresh_token')) ({ error } = await supabase.auth.setSession({ access_token: hash.get('access_token')!, refresh_token: hash.get('refresh_token')! }));
-      else error = new Error('Missing confirmation token');
-      if (error) { setFailed(true); setStatus('This confirmation link has expired or was already used. Request a new email below.'); return; }
-      setStatus('Email confirmed. Opening LUXE…');
-      window.setTimeout(() => window.location.replace('/'), 900);
-    };
-    void confirm();
-  }, []);
-
-  return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',background:'#09090b',color:'#fff',padding:24,fontFamily:'system-ui'}}><section style={{maxWidth:480,textAlign:'center'}}><h1>LUXE</h1><p>{status}</p>{failed&&<form onSubmit={async e=>{e.preventDefault();await resendConfirmation(email);setStatus('A fresh confirmation email is on the way. Open only the newest link.');}}><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" style={{padding:12,borderRadius:8,width:'100%',marginBottom:12}}/><button style={{padding:'12px 18px',borderRadius:8,border:0,fontWeight:700}}>Resend confirmation</button></form>}</section></main>;
+'use client'
+import {useEffect,useRef,useState,type FormEvent} from 'react'
+import type {EmailOtpType} from '@supabase/supabase-js'
+import {connect,say,type Connection} from '@/prive/client'
+import {Err,Wordmark} from '@/prive/shared'
+export default function ConfirmPage(){
+ const[state,setState]=useState<'working'|'done'|'reset'|'failed'>('working'),[error,setError]=useState(''),[password,setPassword]=useState(''),link=useRef<Connection|null>(null),ran=useRef(false)
+ useEffect(()=>{if(ran.current)return;ran.current=true
+  const url=new URL(location.href),hash=new URLSearchParams(url.hash.slice(1)),token=url.searchParams.get('token_hash'),code=url.searchParams.get('code'),type=(url.searchParams.get('type')||hash.get('type')||'signup') as EmailOtpType
+  void(async()=>{const c=await connect();link.current=c;if(!c){setState('failed');setError('Sign in is not connected on this preview.');return}
+   try{if(token){const{error}=await c.db.auth.verifyOtp({token_hash:token,type});if(error)throw error}else if(code){const{data}=await c.db.auth.getSession();if(!data.session){const{error}=await c.db.auth.exchangeCodeForSession(code);if(error)throw error}}
+    const{data}=await c.db.auth.getSession();if(!data.session)throw new Error('This link expired or was already used. Sign in, or ask for a new one.')
+    history.replaceState(null,'','/auth/confirm');if(type==='recovery'){setState('reset');return}setState('done');setTimeout(()=>location.replace('/'),1200)
+   }catch(x){setState('failed');setError(say(x,'This link did not work.'))}})()},[])
+ const save=async(e:FormEvent)=>{e.preventDefault();setError('');const r=await link.current?.db.auth.updateUser({password});if(r?.error)return setError(r.error.message);setState('done');setTimeout(()=>location.replace('/'),1200)}
+ return <main className="pv pv-lock"><section><Wordmark/><h1>{state==='working'?'Confirming…':state==='done'?'You are in.':state==='reset'?'Choose a new password':'We could not confirm that link.'}</h1>{state==='reset'&&<form className="pv-form" onSubmit={save}><label>New password<input required minLength={8} type="password" autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="pv-primary">Save password</button></form>}<Err>{error}</Err>{state==='failed'&&<a className="pv-secondary" href="/">Back to PRIVÉ</a>}</section></main>
 }
