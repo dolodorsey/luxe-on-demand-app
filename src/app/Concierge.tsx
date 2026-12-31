@@ -1,8 +1,10 @@
 'use client'
 import {useState,useEffect} from 'react'
-export type Service={id:string,name:string,category:string,mobile:boolean,studio:boolean,regulated:boolean}
+import providerTypes from './provider-types.json'
+export type Service={id:string,name:string,category:string,mobile:boolean,studio:boolean,regulated:boolean;pending?:boolean}
 export default function Concierge({rows:preview}:{rows:Service[]}){
- const [rows,setRows]=useState(preview)
+ const [rawRows,setRows]=useState(preview)
+ const rows:Service[]=providerTypes.flatMap(type=>type.services.map(service=>{const live=service.serviceId?rawRows.find(row=>row.id===service.serviceId):undefined;return live?{...live,category:type.name}:{id:'pending:'+type.id+':'+service.name,name:service.name,category:type.name,mobile:false,studio:false,regulated:true,pending:true}}))
  const [source,setSource]=useState('Saved catalog')
  useEffect(()=>{
   const ctrl=new AbortController()
@@ -22,7 +24,7 @@ export default function Concierge({rows:preview}:{rows:Service[]}){
   save(a);try{localStorage.setItem('prive.saved.v1',JSON.stringify(a))}catch{}
  }
  const current=rows.find(r=>r.id===id)
- const groups=['All','Saved',...Array.from(new Set(rows.map(r=>r.category)))]
+ const groups=['All','Saved',...providerTypes.map(type=>type.name)]
  const matches=rows.filter(r=>(group==='All'||r.category===group||(group==='Saved'&&saved.includes(r.id)))&&(r.category+' '+r.name).toLowerCase().includes(query.trim().toLowerCase()))
  return <main id="prive">
  <style>{`
@@ -41,22 +43,23 @@ export default function Concierge({rows:preview}:{rows:Service[]}){
  #prive input,#prive select{width:100%}
  #prive button:hover{border-color:#90713a}
  `}</style>
- <header><strong>PRIVÉ</strong><h1>Your personal beauty concierge.</h1>At your location or in studio</header>
+ <header><strong>PRIVÉ</strong><h1>Your personal beauty concierge.</h1>At your location or in studio <div><a style={{color:'#e6c889'}} href="/stylist/apply">Explore provider professions</a></div></header>
  <section>
  {!rows.length?<p role="alert">The service directory is temporarily unavailable. Please try again later.</p>:!current?
  <>
  <div className="grid"><input type="search" aria-label="Search services" placeholder="Search services" value={query} onChange={e=>search(e.target.value)}/>
- <select aria-label="Category" value={group} onChange={e=>filter(e.target.value)}>{groups.map(g=><option key={g}>{g}</option>)}</select></div>
+ <select aria-label="Provider type" value={group} onChange={e=>filter(e.target.value)}>{groups.map(g=><option key={g}>{g}</option>)}</select></div>
  <p aria-live="polite">{matches.length} results · {source} · Preview only</p>
  {!matches.length&&<p>No services here yet. Try another category.</p>}
  <div className="grid">{matches.map(r=><button key={r.id} data-service={r.id} onClick={()=>{choose(r.id);location(r.mobile?'mobile':r.studio?'studio':'');schedule(false);time('');show(false);window.scrollTo(0,0)}}>
- <small>{r.category}</small>{r.name}<br/>{[r.mobile?'Mobile':'',r.studio?'Studio':''].filter(Boolean).join(' · ')}</button>)}</div>
+ <small>{r.category}</small>{r.name}<br/>{r.pending?'Coming soon — service mapping pending':[r.mobile?'Mobile':'',r.studio?'Studio':''].filter(Boolean).join(' · ')}</button>)}</div>
  </>:<>
  <button onClick={()=>review?show(false):choose('')}>← {review?'Edit visit':'Services'}</button>
  <h2>{current.name}</h2><small>{current.category}</small>
  <button aria-pressed={saved.includes(id)} onClick={bookmark}>{saved.includes(id)?'Saved on this device':'Save on this device'}</button>
  {current.regulated&&<p>Credential review required before booking.</p>}
- {review?<><h3>Visit summary</h3><p>{mode==='mobile'?'At your location':'In studio'} · {later?new Date(when).toLocaleString():'As soon as available'}</p>
+ {current.pending&&<p role="status">This service is in our approved recruitment scope, but is not yet bookable. No professional has been assigned.</p>}
+ {current.pending?null:review?<><h3>Visit summary</h3><p>{mode==='mobile'?'At your location':'In studio'} · {later?new Date(when).toLocaleString():'As soon as available'}</p>
  <p role="status">Booking is closed. No professional has been assigned and no payment has been taken.</p></>:<>
  <h3>Where</h3><div className="grid">
  {current.mobile&&<button aria-pressed={mode==='mobile'} onClick={()=>location('mobile')}>At my location</button>}
