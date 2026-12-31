@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import InstallAppPrompt from "@/components/InstallAppPrompt";
+import BrandRouteShell from "@/components/BrandRouteShell";
 import "./globals.css";
 import "./luxe-marketplace.css";
 
@@ -38,8 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <div className="app-shell pb-safe luxe-premium" data-app="luxe-mobility">{children}</div>
-        <InstallAppPrompt />
+        <BrandRouteShell>{children}</BrandRouteShell>
       </body>
     </html>
   );
